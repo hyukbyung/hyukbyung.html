@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>식민지 역사는 오늘의 격차에 어떤 흔적을 남겼을까 | 프로젝트 &amp; 챗봇</title>
+  <style>
+    :root {
+      --bg-page: #eef2f6;
+      --bg-card: #ffffff;
+      --primary: #1e3a8a;
+      --primary-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --border-light: #e2e8f0;
+      --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.12);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* 상단 고정 네비게이션 바 */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link.secondary {
+      background: #f1f5f9;
+      color: var(--text-main);
+    }
+
+    .nav-link.secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .nav-link.primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .nav-link.primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* 1. 표지(포스터) 섹션 */
+    .cover-section {
+      max-width: 920px;
+      margin: 28px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .poster-frame {
+      width: 100%;
+      background: var(--bg-card);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+    }
+
+    .poster-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .poster-fallback {
+      display: none;
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-sub);
+      background: #f8fafc;
+    }
+
+    .scroll-cta {
+      margin: 24px 0 36px;
+      text-align: center;
+    }
+
+    .scroll-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .scroll-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .scroll-hint {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    /* 구분선 */
+    .section-divider {
+      max-width: 920px;
+      margin: 0 auto 28px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #cbd5e1;
+    }
+
+    /* 2. 챗봇 섹션 */
+    .chatbot-section {
+      max-width: 780px;
+      margin: 0 auto 64px;
+      padding: 0 16px;
+    }
+
+    .chat-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 600px;
+    }
+
+    .chat-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 20px 24px;
+    }
+
+    .chat-header h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .chat-header p {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 22px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 440px;
+      overflow-y: auto;
+    }
+
+    .message {
+      max-width: 86%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      font-size: 14.5px;
+      line-height: 1.62;
+      word-break: keep-all;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .message.bot {
+      align-self: flex-start;
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border-light);
+      border-bottom-left-radius: 4px;
+    }
+
+    .message.user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message ul {
+      margin: 8px 0 8px 18px;
+    }
+
+    .message li {
+      margin-bottom: 4px;
+    }
+
+    .followup-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 18px;
+      background: #ffffff;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .quick-btn {
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quick-btn:hover {
+      background: #dbeafe;
+      transform: translateY(-1px);
+    }
+
+    .chat-input-area {
+      display: flex;
+      gap: 10px;
+      padding: 14px 18px;
+      background: #ffffff;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .chat-input-area input:focus {
+      border-color: var(--primary);
+    }
+
+    .chat-input-area button {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 0 22px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .chat-input-area button:hover {
+      background: var(--primary-hover);
+    }
+
+    @media (max-width: 600px) {
+      .top-nav {
+        padding: 10px 14px;
+      }
+      .brand-title {
+        font-size: 12.5px;
+      }
+      .nav-link {
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+      .message {
+        max-width: 92%;
+        font-size: 14px;
+      }
+      .chat-messages {
+        max-height: 380px;
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 네비게이션 -->
+  <header class="top-nav">
+    <div class="brand-title">식민지 역사는 오늘의 격차에 어떤 흔적을 남겼을까</div>
+    <nav class="nav-actions">
+      <a href="#cover" class="nav-link secondary">표지 보기</a>
+      <a href="#chatbot" class="nav-link primary">챗봇 바로가기</a>
+    </nav>
+  </header>
+
+  <!-- 1. 포스터 표지 섹션 -->
+  <section id="cover" class="cover-section" aria-label="프로젝트 포스터 표지">
+    <div class="poster-frame">
+      <img
+        id="posterImg"
+        src="./식민지의 역사.jpg"
+        alt="지속가능한 문제 해결을 위한 데이터 과학 프로젝트: 식민지 역사는 오늘의 격차에 어떤 흔적을 남겼을까 포스터"
+        onerror="handlePosterError()"
+      />
+      <div id="posterFallback" class="poster-fallback">
+        <p><strong>포스터 이미지를 불러오지 못했습니다.</strong></p>
+        <p>같은 폴더에 <code>식민지의 역사.jpg</code> 파일이 있는지 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="scroll-cta">
+      <a href="#chatbot" class="scroll-btn">
+        <span>↓ 아래로 스크롤하여 프로젝트 챗봇 열기</span>
+      </a>
+      <p class="scroll-hint">12개국 33년(1990~2022) 데이터 분석 내용을 챗봇에게 물어보세요.</p>
+    </div>
+  </section>
+
+  <div class="section-divider">프로젝트 Q&amp;A 챗봇</div>
+
+  <!-- 2. 챗봇 섹션 -->
+  <section id="chatbot" class="chatbot-section" aria-label="프로젝트 안내 챗봇">
+    <div class="chat-card">
+      <div class="chat-header">
+        <h2>🤖 프로젝트 안내 챗봇</h2>
+        <p>경제(1인당 GDP) · 교육(평균 교육 연수) · 인프라(전기 접근성) 격차 분석 안내</p>
+      </div>
+
+      <div id="chatMessages" class="chat-messages" role="log" aria-live="polite">
+        <div class="message bot">
+          안녕하세요! <strong>「식민지 역사는 오늘의 격차에 어떤 흔적을 남겼을까」</strong> 프로젝트 안내 챗봇입니다.<br />
+          위 포스터의 내용을 바탕으로 1990~2022년 12개국 데이터 분석 결과를 알기 쉽게 설명해 드릴게요.
+          <div class="followup-box">
+            💡 예를 들어 <strong>"12개국이 어디야?"</strong>, <strong>"회귀분석 결과가 뭐야?"</strong>, <strong>"왜 ODA와 공정무역을 제안했어?"</strong>처럼 질문해 보세요.
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-replies" aria-label="추천 질문">
+        <button type="button" class="quick-btn" onclick="askQuestion('연구 질문과 분석 대상 12개국, 데이터 전처리 알려줘')">📌 연구 목표 &amp; 12개국</button>
+        <button type="button" class="quick-btn" onclick="askQuestion('1990년과 2022년 소득 격차와 상관계수는 어때?')">💰 소득 격차 &amp; 상관계수</button>
+        <button type="button" class="quick-btn" onclick="askQuestion('회귀분석 수식과 예측 오차, 대한민국 사례 설명해줘')">📈 회귀분석 &amp; 한국 사례</button>
+        <button type="button" class="quick-btn" onclick="askQuestion('ODA와 공정무역 제안 이유와 연구 한계점이 궁금해')">🤝 ODA·공정무역 &amp; 한계</button>
+      </div>
+
+      <form class="chat-input-area" onsubmit="handleFormSubmit(event)">
+        <input
+          id="userInput"
+          type="text"
+          placeholder="프로젝트에 대해 궁금한 점을 입력하세요..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit">전송</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    function handlePosterError() {
+      const img = document.getElementById("posterImg");
+      const fallback = document.getElementById("posterFallback");
+      if (img) img.style.display = "none";
+      if (fallback) fallback.style.display = "block";
+    }
+
+    const QA_TOPICS = [
+      {
+        keywords: ["목표", "질문", "q1", "q2", "12개국", "국가", "데이터", "출처", "전처리", "결측", "396", "maddison"],
+        html: `
+          <strong>📌 연구 목표 및 데이터 전처리</strong>
+          <ul>
+            <li><strong>연구 질문 Q1:</strong> 식민지 경험국과 그렇지 않은 나라의 격차는 얼마나 큰가?</li>
+            <li><strong>연구 질문 Q2:</strong> 그 격차는 교육·전기 인프라 차이로 얼마나 설명되는가?</li>
+            <li><strong>목표:</strong> 데이터 기반의 지속가능한 국제 협력(ODA·공정무역) 방향 제안</li>
+            <li><strong>대상 12개국(1990~2022년, 33년 × 12개국 = 총 396행):</strong>
+              지배국·비식민지국 5개국(영국, 프랑스, 네덜란드, 일본, 태국) / 식민지 경험국 7개국(대한민국, 인도네시아, 필리핀, 인도, 나이지리아, 가나, 케냐)
+            </li>
+            <li><strong>출처 및 전처리:</strong> Our World in Data CSV 3종(1인당 GDP는 Maddison Project Database 기준이며 비율 차이를 보기 쉽게 <strong>로그 변환</strong> 적용, 평균 교육 연수, 전기 접근성). 전기 접근성 결측 23건(1990년대)은 가장 가까운 연도 값으로 보완했습니다.</li>
+          </ul>
+          <div class="followup-box">
+            👉 이어서 물어볼 만한 주제: <strong>1990~2022년 소득 격차 변화</strong> 또는 <strong>회귀분석 결과</strong>는 어떠할까요?
+          </div>
+        `
+      },
+      {
+        keywords: ["소득", "격차", "배", "상관계수", "0.92", "eda", "탐색", "추이", "고소득", "36,366", "11,854"],
+        html: `
+          <strong>💰 탐색적 데이터 분석(EDA) 핵심 결과</strong>
+          <ul>
+            <li><strong>평균 소득 격차:</strong> 1990년 <strong>5.8배</strong>에서 2022년 <strong>3.1배</strong>($36,366 vs $11,854)로 좁혀졌지만 여전히 큰 차이가 있습니다.</li>
+            <li><strong>상관계수(r = 0.92):</strong> 두 변수가 함께 커지는 정도를 나타내는 값으로, 2022년 기준 평균 교육 연수와 1인당 GDP 간에 매우 강한 양의 상관관계가 나타났습니다.</li>
+            <li><strong>대한민국:</strong> 식민지 경험국 중 유일하게 고소득 그룹에 속합니다.</li>
+          </ul>
+          <div class="followup-box">
+            👉 이어서 물어볼 만한 주제: 교육·전기 인프라가 소득을 얼마나 설명하는지 <strong>회귀분석 결과</strong>를 볼까요?
+          </div>
+        `
+      },
+      {
+        keywords: ["회귀", "수식", "오차", "r²", "r2", "0.82", "39.3", "한국", "대한민국", "케냐", "필리핀", "가나", "인도", "나이지리아", "인도네시아", "영국", "일본", "태국", "프랑스", "네덜란드", "모델", "로그"],
+        html: `
+          <strong>📈 회귀분석 모델링 및 주요 발견</strong>
+          <ul>
+            <li><strong>모델 구성:</strong> 학습 1990~2015년(312행), 평가 2016~2022년(84행)으로 나누어 회귀분석을 진행했습니다.</li>
+            <li><strong>회귀식:</strong> <code>ln(1인당 GDP) = 5.976 + 0.204 × 교육 연수 + 0.0198 × 전기 접근성</code><br />
+              (<strong>로그 변환</strong>은 큰 금액 차이를 비율 관점으로 다루기 위한 변환이며, <strong>R² = 0.82</strong>는 평가 구간 소득 차이의 설명력을 뜻합니다. 다만 평균 오차율은 <strong>39.3%</strong>로 개별 금액 예측은 부정확합니다.)</li>
+            <li><strong>주요 수치:</strong> 교육 연수 1년 길 때 소득 <strong>+22.6%</strong>, 전기 접근성 10%p 높을 때 소득 <strong>+21.9%</strong> 변화 경향을 보였습니다.</li>
+            <li><strong>발견 1:</strong> 식민지 경험만 볼 때 <strong>-82.4%</strong>이지만, 교육·전기를 감안하면 <strong>-44.4%</strong>로 격차의 약 3분의 2가 교육·인프라 차이와 겹칩니다.</li>
+            <li><strong>발견 2(2022년 해당 국가 제외 학습 기준 예측 오차):</strong> 케냐(+188%), 필리핀(+142%), 가나(+108%), 인도(+28%), 나이지리아(+15%), 대한민국(<strong>-8%</strong>), 인도네시아(-26%), 영국(+18%), 일본(-1%), 태국(3%), 프랑스(-25%), 네덜란드(-25%). 대한민국(-8%)은 교육·인프라 수준만큼 소득이 따라온 사례로 해석할 수 있습니다.</li>
+          </ul>
+          <div class="followup-box">
+            👉 이어서 물어볼 만한 주제: 이 결과를 바탕으로 왜 <strong>ODA와 공정무역</strong>을 함께 제안했는지 알아볼까요?
+          </div>
+        `
+      },
+      {
+        keywords: ["oda", "공정무역", "결론", "한계", "해결", "sdg", "원조", "인과", "상관", "162", "질"],
+        html: `
+          <strong>🤝 지속가능한 해결 방향 및 연구의 한계</strong>
+          <ul>
+            <li><strong>ODA(공적개발원조):</strong> 격차의 큰 부분이 교육·전기와 겹치므로 <strong>SDG 4(양질의 교육)</strong>와 <strong>SDG 7(깨끗한 에너지)</strong> 중심 지원이 필요합니다.</li>
+            <li><strong>공정무역:</strong> 교육·전기를 감안해도 남는 격차(-44.4%)를 줄이기 위해 <strong>SDG 10(불평등 감소)</strong>과 연계한 무역 구조 개선이 함께 필요합니다.</li>
+            <li><strong>한계점:</strong> 함께 움직이는 관계일 뿐 <strong>인과관계</strong>를 단정할 수 없고, 12개국은 직접 고른 표본(162개국 확인 시 교육 1년당 +24.6%로 유사)이며, <strong>교육의 질과 전력 품질</strong>은 데이터에 반영되지 못했습니다.</li>
+          </ul>
+          <div class="followup-box">
+            👉 이어서 물어볼 만한 주제: 분석에 쓰인 <strong>12개국 목록과 데이터 전처리</strong>나 <strong>국가별 예측 오차</strong>를 다시 확인해 볼까요?
+          </div>
+        `
+      }
+    ];
+
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function appendMessage(content, sender) {
+      const container = document.getElementById("chatMessages");
+      const div = document.createElement("div");
+      div.className = `message ${sender}`;
+      if (sender === "user") {
+        div.textContent = content;
+      } else {
+        div.innerHTML = content;
+      }
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function generateReply(rawText) {
+      const normalized = rawText.toLowerCase().trim();
+      for (const topic of QA_TOPICS) {
+        if (topic.keywords.some((kw) => normalized.includes(kw))) {
+          return topic.html;
+        }
+      }
+      return `
+        입력하신 <strong>"${escapeHTML(rawText)}"</strong>에 대해서는 포스터에 정리된 핵심 내용 안에서 안내해 드릴 수 있어요. 아래 주제 중 궁금한 것을 선택하거나 키워드를 입력해 주세요!
+        <ul>
+          <li>연구 질문, 12개국 명단, 1990~2022년 데이터 전처리</li>
+          <li>1990년(5.8배) vs 2022년(3.1배) 소득 격차 및 상관계수(r = 0.92)</li>
+          <li>회귀분석 수식, R²(0.82), 예측 오차(대한민국 -8%, 케냐 +188% 등)</li>
+          <li>ODA(SDG 4·7), 공정무역(SDG 10) 제안 이유 및 연구 한계</li>
+        </ul>
+        <div class="followup-box">
+          👉 이어서 물어볼 만한 주제: <strong>회귀분석과 한국 사례</strong> 또는 <strong>ODA·공정무역과 한계점</strong>을 선택해 보세요.
+        </div>
+      `;
+    }
+
+    function askQuestion(questionText) {
+      const trimmed = questionText.trim();
+      if (!trimmed) return;
+      appendMessage(trimmed, "user");
+      const reply = generateReply(trimmed);
+      setTimeout(() => appendMessage(reply, "bot"), 150);
+    }
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const inputEl = document.getElementById("userInput");
+      const text = inputEl.value.trim();
+      if (!text) return;
+      inputEl.value = "";
+      askQuestion(text);
+    }
+  </script>
+</body>
+</html>
